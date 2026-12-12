@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uk">
 <head>
 <meta charset="utf-8">
 <title>СДВГ-банк</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#FAFAFA">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -11,11 +11,121 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-  html, body { height: 100%; margin: 0; background: #FAFAFA; overscroll-behavior: none; }
+  :root { --bg: #FAFAFA; --ink: #000; color-scheme: light; box-sizing: border-box; }
+  *, *::before, *::after { box-sizing: inherit; }
+  html, body { height: 100%; margin: 0; background: var(--bg); color: var(--ink); overscroll-behavior: none; }
+  body {
+    font-family: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .screen {
+    min-height: 100%;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+  }
+  .bar {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px; padding: 0 12px;
+  }
+  .bar h1 { flex: 1; margin: 0 0 0 12px; font-size: 20px; font-weight: 400; letter-spacing: .1px; }
+  .icon-btn {
+    width: 44px; height: 44px; border: 0; background: none; padding: 0;
+    display: grid; place-items: center; color: var(--ink); cursor: pointer;
+  }
+  .icon-btn svg { width: 26px; height: 26px; fill: currentColor; }
+  .content { flex: 1; overflow-y: auto; padding: 28px 16px 16px; }
+  .logo {
+    width: 120px; height: 120px; margin: 0 auto 28px;
+    border: 6px solid var(--ink); border-radius: 50%;
+    display: grid; place-items: center;
+  }
+  .logo svg { width: 94px; height: auto; display: block; }
+  .lead { text-align: center; font-size: 20px; margin: 0 0 36px; }
+  .field { position: relative; border-bottom: 2px solid var(--ink); padding-top: 22px; }
+  .field label { position: absolute; top: 0; left: 0; font-size: 15px; }
+  .field input {
+    width: 100%; height: 44px; border: 0; background: none; outline: none;
+    font: inherit; font-size: 18px; color: var(--ink); padding: 0 48px 0 0; caret-color: var(--ink);
+  }
+  .field .eye { position: absolute; right: 0; bottom: 0; }
+  .forgot {
+    display: inline-block; margin: 30px 0 0 8px; padding: 6px 0;
+    background: none; border: 0; font: inherit; font-size: 20px; font-weight: 500; color: var(--ink); cursor: pointer;
+  }
+  .footer { padding: 8px 16px 16px; }
+  .go {
+    width: 100%; height: 52px; border: 0; border-radius: 14px;
+    background: var(--ink); color: var(--bg);
+    font: inherit; font-size: 20px; font-weight: 500; cursor: pointer;
+  }
+  .go:active { opacity: .85; }
+  .hide { display: none; }
 </style>
 </head>
 <body>
+<main class="screen">
+  <header class="bar">
+    <button class="icon-btn" aria-label="Закрити">
+      <svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </button>
+    <h1>Відновлення сесії</h1>
+    <button class="icon-btn" aria-label="Користувачі">
+      <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+    </button>
+  </header>
+
+  <section class="content">
+    <div class="logo" role="img" aria-label="Голуб">
+      <svg viewBox="75 100 370 240" xmlns="http://www.w3.org/2000/svg">
+        <path d="M250,255 C280,200 340,170 420,172 C402,212 372,252 330,282 Z" fill="#6B6B6B"/>
+        <path d="M350,282 L432,296 C438,300 436,308 430,312 L346,306 Z" fill="#000"/>
+        <ellipse cx="268" cy="272" rx="102" ry="50" transform="rotate(-8 268 272)" fill="#000"/>
+        <circle cx="182" cy="246" r="35" fill="#000"/>
+        <path d="M152,240 L118,251 L153,260 Z" fill="#000"/>
+        <circle cx="174" cy="238" r="6" fill="#FAFAFA"/>
+        <path d="M84,270 Q112,262 140,252" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round"/>
+        <ellipse cx="102" cy="256" rx="15" ry="7" transform="rotate(-35 102 256)" fill="#000"/>
+        <ellipse cx="116" cy="278" rx="15" ry="7" transform="rotate(30 116 278)" fill="#000"/>
+        <ellipse cx="92" cy="282" rx="12" ry="6" transform="rotate(35 92 282)" fill="#000"/>
+        <ellipse cx="128" cy="244" rx="12" ry="6" transform="rotate(-40 128 244)" fill="#000"/>
+        <path d="M232,252 C240,180 292,124 384,118 C364,170 344,232 322,272 Z" fill="#000" stroke="#FAFAFA" stroke-width="7" stroke-linejoin="round" paint-order="stroke"/>
+        <path d="M300,170 C318,160 340,150 366,142" fill="none" stroke="#FAFAFA" stroke-width="4" stroke-linecap="round"/>
+        <path d="M286,200 C306,190 330,180 352,172" fill="none" stroke="#FAFAFA" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <p class="lead">Введіть пароль СДВГ-банк</p>
+
+    <div class="field">
+      <label for="pw">Пароль СДВГ-банк</label>
+      <input id="pw" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false">
+      <button class="icon-btn eye" id="eye" type="button" aria-label="Показати пароль">
+        <svg id="eye-on" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+        <svg id="eye-off" class="hide" viewBox="0 0 24 24"><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/></svg>
+      </button>
+    </div>
+
+    <button class="forgot" type="button">Забули пароль?</button>
+  </section>
+
+  <footer class="footer">
+    <button class="go" type="button">Продовжити</button>
+  </footer>
+</main>
+
 <script>
+  var pw = document.getElementById('pw');
+  var on = document.getElementById('eye-on');
+  var off = document.getElementById('eye-off');
+  document.getElementById('eye').addEventListener('click', function () {
+    var show = pw.type === 'password';
+    pw.type = show ? 'text' : 'password';
+    on.classList.toggle('hide', show);
+    off.classList.toggle('hide', !show);
+  });
+
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('sw.js').catch(function () {});
